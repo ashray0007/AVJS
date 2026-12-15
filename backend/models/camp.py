@@ -16,7 +16,7 @@ class CampSettings(ApiModel):
     booking_enabled: bool = True
     departments: list[DepartmentItem] = Field(default_factory=list)
     camp_time: str = "8:00 AM - 2:00 PM"
-    location: str = "Community Health Centre, Sector 12 (placeholder address)"
+    location: str = "Agrasen Hall, Ram Mandir, M.S. Road, Sabalgarh, Morena, Madhya Pradesh 476229"
     organization: str = "Agrawal Vikash Jankalyan Samiti"
 
 

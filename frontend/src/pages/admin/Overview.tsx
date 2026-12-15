@@ -28,7 +28,7 @@ export default function AdminOverview() {
       <div className="grid gap-1">
         <h1 className="font-heading text-2xl font-bold md:text-3xl">Camp overview</h1>
         <p className="text-sm text-muted-foreground">
-          Signed in as {user?.email ?? "admin"} · Agrawal Vikash Jankalyan Samiti
+         Agrawal Vikash Jankalyan Samiti
         </p>
       </div>
 

@@ -138,7 +138,7 @@ export default function AdminSettings() {
               id="settings-location"
               value={location}
               onChange={(event) => setLocation(event.target.value)}
-              placeholder="Community Health Centre, Sector 12"
+              placeholder="Agrasen Hall, Ram Mandir, M.S. Road, Sabalgarh"
               className="h-11"
               data-testid="settings-location-input"
             />

@@ -76,7 +76,7 @@ export default function AdminLayout() {
         <AdminNavLinks />
         <div className="mt-auto grid gap-3 border-t border-sidebar-border pt-4">
           <p className="truncate px-3 text-xs text-sidebar-foreground/60">
-            Signed in as {user?.email ?? user?.full_name ?? "admin"}
+            Agrawal Vikash Jankalyan Samiti
           </p>
           <button
             type="button"

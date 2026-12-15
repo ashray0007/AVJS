@@ -88,7 +88,7 @@ async def seed() -> None:
                 "id": "camp",
                 "booking_enabled": True,
                 "camp_time": "8:00 AM - 2:00 PM",
-                "location": "Community Health Centre, Sector 12, Jaipur (near Main Bus Stand)",
+                "location": "Agrasen Hall, Ram Mandir, M.S. Road, Sabalgarh, Morena, Madhya Pradesh 476229",
                 "organization": ORGANIZATION,
                 "departments": [{"id": str(uuid.uuid4()), "name": name, "active": True} for name in DEPARTMENTS],
             }

@@ -19,7 +19,7 @@ import type { CampInfo } from "@/lib/types";
 
 const ORGANIZATION = "Agrawal Vikash Jankalyan Samiti";
 const FALLBACK_TIME = "8:00 AM - 2:00 PM";
-const FALLBACK_LOCATION = "Community Health Centre, Sector 12 (placeholder address)";
+const FALLBACK_LOCATION = "Agrasen Hall, Ram Mandir, M.S. Road, Sabalgarh, Morena, Madhya Pradesh 476229";
 const FALLBACK_DEPARTMENTS = ["General Physician", "Eye Checkup", "Dental", "Orthopedic", "Pediatric"];
 
 const HERO_IMAGE =
@@ -105,12 +105,7 @@ export default function Home() {
               className="h-64 w-full rounded-3xl object-cover shadow-lg md:h-96"
               loading="eager"
             />
-            <div className="absolute bottom-0 left-4 rounded-2xl border border-border bg-card px-4 py-3 shadow-md sm:left-6">
-              <p className="text-xs font-medium text-muted-foreground">Instant token on booking</p>
-              <p className="font-heading text-lg font-bold text-primary" data-testid="hero-token-sample">
-                Token #042 · SUN-20261214-042
-              </p>
-            </div>
+            
           </div>
         </div>
       </section>
@@ -191,7 +186,7 @@ export default function Home() {
               <p className="font-heading text-xl font-bold text-[#064E3B]">
                 {camp?.camp_time ?? FALLBACK_TIME}
               </p>
-              <p className="text-sm text-[#047857]">Every Sunday, rain or shine.</p>
+              <p className="text-sm text-[#047857]">Every Sunday</p>
             </div>
             <div className="grid gap-1">
               <p className="flex items-center gap-2 text-sm font-semibold text-[#064E3B]">
@@ -205,7 +200,7 @@ export default function Home() {
               <p className="flex items-center gap-2 text-sm font-semibold text-[#064E3B]">
                 <ShieldCheck className="h-4 w-4" /> Completely free
               </p>
-              <p className="font-heading text-xl font-bold text-[#064E3B]">No fees, no payments</p>
+              <p className="font-heading text-xl font-bold text-[#064E3B]">No fees</p>
               <Link
                 to="/book"
                 className={`${buttonVariants({ size: "sm" })} mt-1 w-fit`}

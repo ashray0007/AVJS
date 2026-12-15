@@ -21,7 +21,7 @@ export default function TokenCard({ appointment, camp, onBookAnother }: Props) {
     ["Sunday", formatSunday(appointment.sunday_date)],
     ["Department", appointment.department],
     ["Reporting time", camp?.camp_time ?? "8:00 AM - 2:00 PM"],
-    ["Venue", camp?.location ?? "Community Health Centre (see camp page)"],
+    ["Venue", camp?.location ?? "Agrasen Hall (see camp page)"],
     ["Contact", appointment.phone],
   ];
 
