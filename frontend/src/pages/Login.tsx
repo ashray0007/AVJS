@@ -26,7 +26,7 @@ export default function Login() {
   const mutation = useMutation({
     mutationFn: () => apiPost<User>("/auth/login", { identifier: identifier.trim(), password }),
     onSuccess: (user) => {
-      beginSession();
+      beginSession(user);
       toast.success(`Welcome back, ${user.full_name.split(" ")[0]}!`);
       navigate(from, { replace: true });
     },

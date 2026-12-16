@@ -31,7 +31,7 @@ export default function Register() {
   const mutation = useMutation({
     mutationFn: (payload: RegisterPayload) => apiPost<User>("/auth/register", payload),
     onSuccess: (user) => {
-      beginSession();
+      beginSession(user);
       toast.success(`Account created — welcome, ${user.full_name.split(" ")[0]}!`);
       navigate("/book", { replace: true });
     },

@@ -26,7 +26,7 @@ export default function AdminLogin() {
   const mutation = useMutation({
     mutationFn: () => apiPost<User>("/auth/admin/login", { email: email.trim(), password }),
     onSuccess: (user) => {
-      beginSession();
+      beginSession(user);
       toast.success(`Signed in as ${user.full_name}`);
       navigate(from, { replace: true });
     },

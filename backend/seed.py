@@ -1,4 +1,4 @@
-"""Seed the Sunday Health Camp database: admin, camp settings, demo patients and
+dress"""Seed the Sunday Health Camp database: admin, camp settings, demo patients and
 appointments across past + upcoming Sundays. Idempotent — skips when the admin exists.
 
 Usage: cd /app/backend && python seed.py

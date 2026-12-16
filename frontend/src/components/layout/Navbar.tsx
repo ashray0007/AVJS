@@ -29,13 +29,15 @@ export default function Navbar() {
           </span>
         </Link>
         <nav className="flex items-center gap-6">
-          <Link
-            to="/"
-            className="text-sm font-medium text-foreground transition-colors hover:text-primary"
-            data-testid="navbar-home-link"
-          >
-            Home
-          </Link>
+          {!user && (
+            <Link
+              to="/"
+              className="text-sm font-medium text-foreground transition-colors hover:text-primary"
+              data-testid="navbar-home-link"
+            >
+              Home
+            </Link>
+          )}
           {user && (
             <Link
               to="/my-appointments"

@@ -1,13 +1,15 @@
 import { apiPost } from "./api";
 import { queryClient } from "./queryClient";
+import type { User } from "./types";
 
-/** Call right after a successful login/register so auth-aware queries refetch. */
-export function beginSession() {
+/** Call right after a successful login/register so auth-aware queries update immediately. */
+export function beginSession(user?: User) {
+  if (user) {
+    queryClient.setQueryData(["me"], user); // matches useMe's queryKey (also check useMe.ts!)
+  }
   void queryClient.invalidateQueries();
 }
 
-/** Route every sign-out through here: the server cookie is cleared AND the cache is wiped,
- * so the next login on this browser never renders the previous account's data. */
 export async function endSession() {
   try {
     await apiPost<{ ok: boolean }>("/auth/logout");
