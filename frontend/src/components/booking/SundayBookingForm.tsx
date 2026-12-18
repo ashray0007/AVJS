@@ -14,6 +14,8 @@ import { apiPost } from "@/lib/api";
 import { apiErrorMessage, digitsOnly, formatSunday, GENDER_LABELS } from "@/lib/format";
 import type { Appointment, AppointmentCreate, CampInfo, Gender, User } from "@/lib/types";
 
+const NAME_RE = /^[A-Za-z][A-Za-z\s.']*$/;
+
 interface FormValues {
   full_name: string;
   age: string;
@@ -28,7 +30,12 @@ interface FormValues {
 
 function validate(values: FormValues, user: User): Record<string, string> {
   const errors: Record<string, string> = {};
-  if (values.full_name.trim().length < 2) errors.full_name = "Please enter the patient's full name.";
+  const trimmedName = values.full_name.trim();
+  if (trimmedName.length < 2) {
+    errors.full_name = "Please enter the patient's full name.";
+  } else if (!NAME_RE.test(trimmedName)) {
+    errors.full_name = "Patient name should contain only letters (no numbers).";
+  }
   const age = Number(values.age);
   if (!values.age || Number.isNaN(age) || age < 1 || age > 120) {
     errors.age = "Age must be between 1 and 120 years.";
@@ -129,7 +136,9 @@ export default function SundayBookingForm({ user, camp, onBooked }: Props) {
             <Input
               id="booking-full-name"
               value={values.full_name}
-              onChange={(event) => set({ full_name: event.target.value })}
+              onChange={(event) =>
+                set({ full_name: event.target.value.replace(/[^A-Za-z\s.']/g, "") })
+              }
               placeholder="e.g. Ramesh Gupta"
               className="h-12 text-base"
               autoComplete="name"

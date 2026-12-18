@@ -21,6 +21,7 @@ from models.appointments import GENDERS, Appointment, AppointmentCreate, Resched
 router = APIRouter(tags=["appointments"])
 
 PHONE_RE = re.compile(r"^\d{10}$")
+NAME_RE = re.compile(r"^[A-Za-z][A-Za-z\s.']*$")
 
 
 async def _next_token(sunday_date: str) -> int:
@@ -38,7 +39,15 @@ def _booking_id(sunday_date: str, token: int) -> str:
     return f"SUN-{sunday_date.replace('-', '')}-{token:03d}"
 
 
-def _validate_booking(payload: AppointmentCreate, settings: dict) -> str:
+def _validate_booking(payload: AppointmentCreate, settings: dict) -> tuple[str, str]:
+    full_name = " ".join(payload.full_name.strip().split())
+    if len(full_name) < 2:
+        raise HTTPException(status_code=400, detail="Please enter the patient's full name.")
+    if not NAME_RE.match(full_name):
+        raise HTTPException(
+            status_code=400,
+            detail="Patient name should contain only letters (no numbers).",
+        )
     phone = re.sub(r"\D", "", payload.phone)
     if not PHONE_RE.match(phone):
         raise HTTPException(status_code=400, detail="Enter a valid 10-digit mobile number.")
@@ -54,13 +63,13 @@ def _validate_booking(payload: AppointmentCreate, settings: dict) -> str:
     active = {d["name"] for d in settings["departments"] if d.get("active", True)}
     if payload.department not in active:
         raise HTTPException(status_code=400, detail="Please choose one of the available departments.")
-    return phone
+    return full_name, phone
 
 
 @router.post("/appointments", response_model=Appointment)
 async def create_appointment(payload: AppointmentCreate, user: dict = Depends(get_current_user)):
     settings = await get_settings()
-    phone = _validate_booking(payload, settings)
+    full_name, phone = _validate_booking(payload, settings)
     token = await _next_token(payload.sunday_date)
     now = datetime.now(timezone.utc)
     doc = {
@@ -68,7 +77,7 @@ async def create_appointment(payload: AppointmentCreate, user: dict = Depends(ge
         "booking_id": _booking_id(payload.sunday_date, token),
         "token_number": token,
         "user_id": user["id"],
-        "full_name": payload.full_name.strip(),
+        "full_name": full_name,
         "age": payload.age,
         "gender": payload.gender,
         "phone": phone,
